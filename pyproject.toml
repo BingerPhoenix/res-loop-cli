@@ -3,7 +3,7 @@ name = "loop"
 version = "0.1.0"
 description = "A CLI tool built on the Silver Stack."
 requires-python = ">=3.11"
-dependencies = ["anthropic>=0.40", "typer>=0.12"]
+dependencies = ["anthropic>=0.40", "typer>=0.12", "gitpython>=3.1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]

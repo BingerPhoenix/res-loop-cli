@@ -12,7 +12,17 @@ def test_version():
     assert __version__ in res.stdout
 
 
-def test_hello():
-    res = runner.invoke(app, ["hello", "--name", "silver"])
+def test_init_scaffolds_loop_toml(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    res = runner.invoke(app, ["init"])
     assert res.exit_code == 0
-    assert "silver" in res.stdout
+    toml = tmp_path / ".loop" / "loop.toml"
+    assert toml.exists()
+    assert "max_rounds" in toml.read_text(encoding="utf-8")
+
+
+def test_report_without_runs_errors(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    res = runner.invoke(app, ["report"])
+    assert res.exit_code == 1
+    assert "No runs found" in res.stdout

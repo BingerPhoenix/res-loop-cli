@@ -1,0 +1,5 @@
+{"input": "What is the capital of France?", "expected": "Paris"}
+{"input": "What is 2 + 2?", "expected": "4"}
+{"input": "What color is a clear daytime sky?", "expected": "blue"}
+{"input": "How many days are in a week?", "expected": "7"}
+{"input": "What is the chemical symbol for water?", "expected": "H2O"}
